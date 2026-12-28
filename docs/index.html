@@ -4,12 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Cut To Fit Solver — 4x4 to 7x7 Board & Run Home Arrow Reference</title>
+  <meta name="description" content="Rules, a text notation for boards, and two worked examples for Roblox Cut To Fit: a one-cut 4x4 level and a Run Home arrow level.">
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #18181b; }
     h1, h2 { line-height: 1.25; }
     table { width: 100%; border-collapse: collapse; margin: 20px 0; }
     th, td { border: 1px solid #d4d4d8; padding: 10px 12px; text-align: left; }
     th { background: #f4f4f5; }
+    img { display: block; max-width: 100%; height: auto; }
+    pre { background: #f4f4f5; padding: 12px; border-radius: 4px; overflow-x: auto; }
+    pre code { padding: 0; }
+    ul.links { list-style: none; padding: 0; }
+    ul.links a { display: block; padding: 10px 0; }
     code { background: #f4f4f5; padding: 2px 6px; border-radius: 4px; }
   </style>
 </head>
@@ -17,20 +23,47 @@
   <h1>Cut To Fit Solver — 4x4 to 7x7 Grid &amp; Run Home Arrow Reference</h1>
   <p>Solving late-stage boards in Roblox <strong>Cut To Fit</strong> gets tricky once shapes interlock on 5x5, 6x6, or 7x7 grids with tight cut budgets. Modeling the board state cleanly before spending cuts prevents dead-end resets.</p>
   <h2>Interactive Browser Solvers</h2>
-  <ul>
-    <li><a href="https://cuttofitsolver.com/">Cut To Fit Solver (4x4–7x7 Straight-Cut Mode)</a> — Sketch your remaining blocks, set your remaining cuts, and get exact cut placement steps locally in your browser without Roblox login or screenshot uploads.</li>
-    <li><a href="https://cuttofitsolver.com/run-home">Run Home Arrow-Level Solver</a> — Dedicated solver for directional arrow constraints and move ordering.</li>
+  <ul class="links">
+    <li><a href="https://cuttofitsolver.com/">Cut To Fit Solver (4x4–7x7 Straight-Cut Mode)</a>Sketch your remaining blocks, set your remaining cuts, and get exact cut placement steps locally in your browser without Roblox login or screenshot uploads.</li>
+    <li><a href="https://cuttofitsolver.com/run-home">Run Home Arrow-Level Solver</a>Dedicated solver for directional arrow constraints and move ordering.</li>
   </ul>
-  <h2>Grid Size Complexity Overview</h2>
+  <h2>Rules That Decide Every Cut Level</h2>
+  <ul>
+    <li>The frame must be filled completely, with no gaps and nothing sticking out.</li>
+    <li>Blocks slide into place. They never rotate or flip.</li>
+    <li>Red scissors cut one block in a straight line, from edge to edge. Both parts can be used separately, and a part can be cut again.</li>
+    <li>You don't have to use every block. Whole blocks and spare parts can stay outside.</li>
+  </ul>
+  <h2>Count the Squares First</h2>
+  <p>The parts you place must add up to exactly the number of squares in the frame. This rules out most combinations before you spend a cut.</p>
   <table>
     <thead>
-      <tr><th>Board Size</th><th>Total Cells</th><th>Typical Strategy</th></tr>
+      <tr><th>Frame</th><th>Squares to fill</th></tr>
     </thead>
     <tbody>
-      <tr><td>4x4</td><td>16</td><td>Single axis-aligned splits isolating corner L-blocks first</td></tr>
-      <tr><td>5x5</td><td>25</td><td>Check parity of remaining cuts against disconnected regions</td></tr>
-      <tr><td>6x6 – 7x7</td><td>36 – 49</td><td>Avoid creating trapped single-cell pockets before final cuts</td></tr>
+      <tr><td>4x4</td><td>16</td></tr>
+      <tr><td>5x5</td><td>25</td></tr>
+      <tr><td>6x6</td><td>36</td></tr>
+      <tr><td>7x7</td><td>49</td></tr>
     </tbody>
   </table>
+  <h2>Worked Example: Level 9 (4x4, One Cut)</h2>
+  <p>Write each block row by row, with <code>1</code> for a filled square, <code>0</code> for an empty one and <code>/</code> between rows. Level 9 looks like this:</p>
+  <pre><code>Violet    101/111        5 squares
+Crimson   010/111/001    5 squares
+Orange    100/111        4 squares
+Sky blue  11/10/10       4 squares
+Lime      111/001        4 squares
+Pink      110/111        5 squares</code></pre>
+  <p>That is 27 squares for a frame of 16, so a lot stays out. No answer exists without a cut. With one cut, split violet two columns in from the left and keep the left part (3 squares). Then 3 + 4 + 5 + 4 = 16:</p>
+  <img src="level-9.svg" width="360" height="212" alt="Level 9 answer. Cut violet after its second column and keep the left part. Frame rows from top to bottom: violet, lime, lime, lime; violet, violet, crimson, lime; orange, crimson, crimson, crimson; orange, orange, orange, crimson.">
+  <p>V is violet, L is lime, C is crimson and O is orange. Sky blue, pink and the spare part of violet stay outside.</p>
+  <h2>Worked Example: Run Home Level 4</h2>
+  <p>In Run Home levels there are no scissors. A tapped block slides along its arrow and leaves the board only if nothing is in its way. One letter per square describes the board:</p>
+  <pre><code>Y B R T      Y yellow up      T teal right
+Y B R T      B blue down      P pink up
+Y B R P      R red right      G green down
+G G V P      V violet left</code></pre>
+  <p>One order that clears it: yellow, teal, pink, green, violet, blue, red. Yellow already touches the top edge and teal the right edge, so both can leave at once. Teal leaving frees pink, and green leaving frees violet and blue. Removing a block only makes more room, so letting a free block out early never spoils the board.</p>
 </body>
 </html>
