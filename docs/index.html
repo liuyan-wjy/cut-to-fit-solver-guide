@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cut To Fit Solver — 4x4 to 7x7 Board & Run Home Arrow Reference</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #18181b; }
+    h1, h2 { line-height: 1.25; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #d4d4d8; padding: 10px 12px; text-align: left; }
+    th { background: #f4f4f5; }
+    code { background: #f4f4f5; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Cut To Fit Solver — 4x4 to 7x7 Grid &amp; Run Home Arrow Reference</h1>
+  <p>Solving late-stage boards in Roblox <strong>Cut To Fit</strong> gets tricky once shapes interlock on 5x5, 6x6, or 7x7 grids with tight cut budgets. Modeling the board state cleanly before spending cuts prevents dead-end resets.</p>
+  <h2>Interactive Browser Solvers</h2>
+  <ul>
+    <li><a href="https://cuttofitsolver.com/">Cut To Fit Solver (4x4–7x7 Straight-Cut Mode)</a> — Sketch your remaining blocks, set your remaining cuts, and get exact cut placement steps locally in your browser without Roblox login or screenshot uploads.</li>
+    <li><a href="https://cuttofitsolver.com/run-home">Run Home Arrow-Level Solver</a> — Dedicated solver for directional arrow constraints and move ordering.</li>
+  </ul>
+  <h2>Grid Size Complexity Overview</h2>
+  <table>
+    <thead>
+      <tr><th>Board Size</th><th>Total Cells</th><th>Typical Strategy</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>4x4</td><td>16</td><td>Single axis-aligned splits isolating corner L-blocks first</td></tr>
+      <tr><td>5x5</td><td>25</td><td>Check parity of remaining cuts against disconnected regions</td></tr>
+      <tr><td>6x6 – 7x7</td><td>36 – 49</td><td>Avoid creating trapped single-cell pockets before final cuts</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
